@@ -1,6 +1,6 @@
 default: all
 
-export GHDL ?= /usr/local/bin/ghdl
+export NVC ?= /usr/local/bin/nvc
 export VERILATOR ?= /usr/local/bin/verilator
 export BASEDIR ?= $(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 
@@ -25,7 +25,7 @@ run_add:
 	sim/run_add.sh
 
 tool:
-	tools/install-ghdl.sh
+	tools/install-nvc.sh
 	tools/install-verilator.sh
 
 all: run_mul run_add

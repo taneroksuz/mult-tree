@@ -20,9 +20,9 @@ then
   mv dadda.vhd $BASEDIR/src/vhdl/
   mv wallace.vhd $BASEDIR/src/vhdl/
 
-  ANALYS="$GHDL -a --std=08"
-  ELABOR="$GHDL -e --std=08"
-  SIMULA="$GHDL -r --std=08"
+  ANALYS="$NVC --std=2008 -a"
+  ELABOR="$NVC --std=2008 -e"
+  SIMULA="$NVC --std=2008 -r"
 
   if [ "$DADDA" = "1" ]
   then
@@ -63,7 +63,7 @@ then
     $ANALYS $BASEDIR/src/tb/vhdl/test_multiply.vhd
 
     $ELABOR test_multiply
-    $SIMULA test_multiply --stop-time=${MAXTIME}ps --wave=dadda.ghw
+    $SIMULA test_multiply --stop-time=${MAXTIME}ps --wave=dadda.fst
 
   fi
   
@@ -106,7 +106,7 @@ then
     $ANALYS $BASEDIR/src/tb/vhdl/test_multiply.vhd
 
     $ELABOR test_multiply
-    $SIMULA test_multiply --stop-time=${MAXTIME}ps --wave=wallace.ghw
+    $SIMULA test_multiply --stop-time=${MAXTIME}ps --wave=wallace.fst
 
   fi
 

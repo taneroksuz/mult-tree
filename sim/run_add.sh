@@ -9,9 +9,9 @@ mkdir $BASEDIR/sim/work
 if [ "$VHDL" = "1" ]
 then
 
-  ANALYS="$GHDL -a --std=08"
-  ELABOR="$GHDL -e --std=08"
-  SIMULA="$GHDL -r --std=08"
+  ANALYS="$NVC --std=2008 -a"
+  ELABOR="$NVC --std=2008 -e"
+  SIMULA="$NVC --std=2008 -r"
 
   TIME=$(date +%s)
 
@@ -54,7 +54,7 @@ then
     $ANALYS $BASEDIR/src/tb/vhdl/test_adder.vhd
 
     $ELABOR test_adder
-    $SIMULA test_adder --stop-time=${MAXTIME}ps --wave=add.ghw
+    $SIMULA test_adder --stop-time=${MAXTIME}ps --wave=add.fst
 
   fi
 
@@ -97,7 +97,7 @@ then
     $ANALYS $BASEDIR/src/tb/vhdl/test_adder.vhd
 
     $ELABOR test_adder
-    $SIMULA test_adder --stop-time=${MAXTIME}ps --wave=sub.ghw
+    $SIMULA test_adder --stop-time=${MAXTIME}ps --wave=sub.fst
   
   fi
 
