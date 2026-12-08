@@ -2,9 +2,19 @@
 
 This tool generates **Wallace** and **Dadda** tree multiplier in hardware description language **VHDL** and **SystemVerilog**.
 
+## Directory Structure
+
+| Directory     | Content                                               |
+| ------------- | ----------------------------------------------------- |
+| **generator** | C++ generator of the Wallace and Dadda tree           |
+| **rtl**       | hand written design files in **vhdl** and **verilog** |
+| **tb**        | testbenches in **vhdl** and **verilog**               |
+| **scripts**   | installation scripts of the simulation tools          |
+| **build**     | generated files, created by `make` and ignored by git |
+
 ## Tools
 
-The installation scripts of necessary tools are located in directory **tools**. These scripts need **root** permission in order to install packages and tools for simulation.
+The installation scripts of necessary tools are located in directory **scripts**. These scripts need **root** permission in order to install packages and tools for simulation.
 
 ```console
 make tool
@@ -12,11 +22,21 @@ make tool
 
 ## Design Files
 
-After running one of below commands the automatically generated design files are located in **src/verilog** and **src/vhdl**.
+The generated tree multipliers are located in **build/gen/NxM**. Each simulation runs in its own directory **build/sim/&lt;target&gt;**, which also holds the waveform and the log **sim.log**.
 
 ## Options
 
-**N**, **M** are for dimension of input vectors and **MAXTIME** is for number of iterations.
+| Variable      | Default                  | Description                      |
+| ------------- | ------------------------ | -------------------------------- |
+| **N**         | 32                       | width of the first input vector  |
+| **M**         | 64                       | width of the second input vector |
+| **MAXTIME**   | 1000                     | simulation time in ps            |
+| **SEED**      | current time             | seed of the random test vectors  |
+| **V**         | 0                        | 1 shows the full commands        |
+| **NVC**       | /usr/local/bin/nvc       | VHDL simulator                   |
+| **VERILATOR** | /usr/local/bin/verilator | SystemVerilog simulator          |
+
+A simulation exits with an error if any test vector fails.
 
 ## Multiplication
 
@@ -25,13 +45,13 @@ After running one of below commands the automatically generated design files are
 #### SystemVerilog
 
 ```console
-make run_mul DADDA=1 VERILOG=1 N=32 M=64 MAXTIME=1000
+make verilog-dadda N=32 M=64 MAXTIME=1000
 ```
 
 #### VHDL
 
 ```console
-make run_mul DADDA=1 VHDL=1 N=32 M=64 MAXTIME=1000
+make vhdl-dadda N=32 M=64 MAXTIME=1000
 ```
 
 ### Wallace Tree
@@ -39,13 +59,13 @@ make run_mul DADDA=1 VHDL=1 N=32 M=64 MAXTIME=1000
 #### SystemVerilog
 
 ```console
-make run_mul WALLACE=1 VERILOG=1 N=32 M=64 MAXTIME=1000
+make verilog-wallace N=32 M=64 MAXTIME=1000
 ```
 
 #### VHDL
 
 ```console
-make run_mul WALLACE=1 VHDL=1 N=32 M=64 MAXTIME=1000
+make vhdl-wallace N=32 M=64 MAXTIME=1000
 ```
 
 ## Addition
@@ -53,25 +73,39 @@ make run_mul WALLACE=1 VHDL=1 N=32 M=64 MAXTIME=1000
 #### SystemVerilog
 
 ```console
-make run_add ADD=1 VERILOG=1 N=32 MAXTIME=1000
+make verilog-add N=32 MAXTIME=1000
 ```
 
 #### VHDL
 
 ```console
-make run_add ADD=1 VHDL=1 N=32 MAXTIME=1000
+make vhdl-add N=32 MAXTIME=1000
 ```
 
-## Subtruction
+## Subtraction
 
 #### SystemVerilog
 
 ```console
-make run_add SUB=1 VERILOG=1 N=32 MAXTIME=1000
+make verilog-sub N=32 MAXTIME=1000
 ```
 
 #### VHDL
 
 ```console
-make run_add SUB=1 VHDL=1 N=32 MAXTIME=1000
+make vhdl-sub N=32 MAXTIME=1000
 ```
+
+## All Simulations
+
+```console
+make -j check
+```
+
+## Other Targets
+
+| Target      | Description                         |
+| ----------- | ----------------------------------- |
+| `generator` | build the generator only            |
+| `clean`     | remove **build**                    |
+| `help`      | list targets and variables, default |
